@@ -16,8 +16,7 @@ dependencies:
 ```
 Install the plugin using the following command:
 ``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
-dependencies:
-  flutter pub get
+flutter pub get
 ```
 Alternatively, the code editor might support flutter pub get. Check the editor docs for your editor to learn more.
 
