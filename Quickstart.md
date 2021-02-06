@@ -122,13 +122,13 @@ consumption.
 | -------- | ----------------- | ------------------ | ------------------------------ |
 | **Mode** | **Battery usage** | **Updates every ** | **Optimised for/advised for ** |
 | Active   | 6% - 12%          | 25 ~ 250 meters    | Ride Hailing / Sharing         |
-| Reactive | 3% - 6%           | 50 ~ 500 meters    | On Demand Services             |
+| Balanced | 3% - 6%           | 50 ~ 500 meters    | On Demand Services             |
 | Passive  | 0% - 1%           | 100 ~ 1000 meters  | Social Apps                    |
 
 </div>
 
 ``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
-//passive tracking
+// passive tracking
 RoamFlutter.startTracking(trackingMode: 'passive');
 // balanced tracking
 RoamFlutter.startTracking(trackingMode: 'balanced');
