@@ -12,10 +12,10 @@ Add following lines to your applications pubspec.yml:
 
 ```dart
 dependencies:
-  roam_flutter: ^1.0.0
+  roam_flutter: ^0.0.2
 ```
 Install the plugin using the following command:
-``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
+```dart
 flutter pub get
 ```
 Alternatively, the code editor might support flutter pub get. Check the editor docs for your editor to learn more.
@@ -42,13 +42,13 @@ Embed Swift Standard Libraries' to 'Yes'.
 
 Import the plugin in the main.dart file of your project
 
-``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
+``` dart
 import 'package:roam_flutter/roam_flutter.dart';
 ```
 
 Initialize the plugin with your `sdk key`.
 
-``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
+``` dart
 RoamFlutter.initialize(publishKey:'YOUR-SDK-KEY');   
 ```
 
@@ -60,7 +60,7 @@ start the tracking and use other methods. Every user created will have a
 unique GeoSpark identifier which will be used later to login and access
 developer APIs. We can call it as GeoSpark userId.
 
-``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: dart; gutter: false; theme: Confluence" data-theme="Confluence"}
+``` dart
 RoamFlutter.createUser(description:'Joe',callBack: ({user}) {
 // do something on create user
 print(user);
@@ -74,14 +74,14 @@ information like email or phone number.
 You can always set or update user descriptions later using the below
 code.
 
-``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
+```dart
 RoamFlutter.setDescription(description:'Joe');
 ```
 
 If you already have a GeoSpark userID which you would like to reuse
 instead of creating a new user, use the below to get user session.
 
-``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
+``` dart
 RoamFlutter.getUser(userId:'60181b1f521e0249023652bc',callBack: ({user}) {
 // do something on get user
 print(user);
@@ -94,15 +94,28 @@ print(user);
 Get location permission from the App user on the device. Also check if
 the user has turned on location services for the device. 
 
+Add this to your package's pubspec.yaml file:
 
+```dart
+dependencies:
+  permission_handler: ^5.1.0+2
+```
+Now in your Dart code, you can use:
 
+```dart
+import 'package:permission_handler/permission_handler.dart';
+```
+Used the below below method to request location permissions.
+```dart
+Permission.locationAlways.request();
+```
 Location Tracking 
 =================
 
 
 ### Start Tracking 
 
-``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
+``` dart
 RoamFlutter.startTracking(trackingMode: 'TRACKING-MODE');
 ```
 
@@ -122,12 +135,12 @@ consumption.
 | -------- | ----------------- | ------------------ | ------------------------------ |
 | **Mode** | **Battery usage** | **Updates every ** | **Optimised for/advised for ** |
 | Active   | 6% - 12%          | 25 ~ 250 meters    | Ride Hailing / Sharing         |
-| Balanced | 3% - 6%           | 50 ~ 500 meters    | On Demand Services             |
+| Reactive | 3% - 6%           | 50 ~ 500 meters    | On Demand Services             |
 | Passive  | 0% - 1%           | 100 ~ 1000 meters  | Social Apps                    |
 
 </div>
 
-``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
+```dart
 // passive tracking
 RoamFlutter.startTracking(trackingMode: 'passive');
 // balanced tracking
@@ -143,16 +156,24 @@ customize and build your own tracking modes.
 
 **iOS**
 
-``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
-RoamFlutter.startTrackingCustom(allowBackground,pauseAutomatic,activityType,
-                              desiredAccuracy,showBackIndicator,distanceFilter,accuracyFilter);
+``` dart
+RoamFlutter.startTracking(trackingMode: "custom",customMethods: <CUSTOM_TRACKING_METHOD>);
 ```
 
 Example
 
-``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
-RoamFlutter.startTrackingCustom(true,true,GeoSpark.ActivityType.FITNESS,
-          GeoSpark.DesiredAccuracyIOS.BEST,true,10,10);
+``` dart
+Map<String, dynamic> fitnessTracking = {
+                          "activityType": "fitness",
+                          "pausesLocationUpdatesAutomatically": true,
+                          "showsBackgroundLocationIndicator": true,
+                          "distanceFilter": 10,
+                          "useSignificantLocationChanges": false,
+                          "useRegionMonitoring": false,
+                          "useVisits": false,
+                          "desiredAccuracy": "nearestTenMeters"
+                        };
+RoamFlutter.startTracking(trackingMode: "custom",customMethods: fitnessTracking);
 ```
 
 You may see a delay if the user's device is in low power mode or has
@@ -162,6 +183,6 @@ connectivity issues.
 
 To stop the tracking use the below method.
 
-``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
+``` dart
 RoamFlutter.stopTracking();
 ```
