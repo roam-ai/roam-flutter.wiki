@@ -10,7 +10,7 @@ Here’s a link to our example app :
 ======================
 Add following lines to your applications pubspec.yml:
 
-``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
+```dart
 dependencies:
   roam_flutter: ^1.0.0
 ```
