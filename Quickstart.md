@@ -49,7 +49,7 @@ import 'package:roam_flutter/roam_flutter.dart';
 Initialize the plugin with your `sdk key`.
 
 ``` dart
-RoamFlutter.initialize(publishKey:'YOUR-SDK-KEY');   
+Roam.initialize(publishKey:'YOUR-SDK-KEY');   
 ```
 
 Creating Users 
@@ -61,7 +61,7 @@ unique GeoSpark identifier which will be used later to login and access
 developer APIs. We can call it as GeoSpark userId.
 
 ``` dart
-RoamFlutter.createUser(description:'Joe',callBack: ({user}) {
+Roam.createUser(description:'Joe',callBack: ({user}) {
 // do something on create user
 print(user);
 });
@@ -75,14 +75,14 @@ You can always set or update user descriptions later using the below
 code.
 
 ```dart
-RoamFlutter.setDescription(description:'Joe');
+Roam.setDescription(description:'Joe');
 ```
 
 If you already have a GeoSpark userID which you would like to reuse
 instead of creating a new user, use the below to get user session.
 
 ``` dart
-RoamFlutter.getUser(userId:'60181b1f521e0249023652bc',callBack: ({user}) {
+Roam.getUser(userId:'60181b1f521e0249023652bc',callBack: ({user}) {
 // do something on get user
 print(user);
 });
@@ -116,11 +116,11 @@ Location Tracking
 ### Start Tracking 
 
 ``` dart
-RoamFlutter.startTracking(trackingMode: 'TRACKING-MODE');
+Roam.startTracking(trackingMode: 'TRACKING-MODE');
 ```
 
 Use the tracking modes while you use the startTracking method
-`RoamFlutter.startTracking()`
+`Roam.startTracking()`
 
 ### **Tracking Modes** 
 
@@ -142,11 +142,11 @@ consumption.
 
 ```dart
 // passive tracking
-RoamFlutter.startTracking(trackingMode: 'passive');
+Roam.startTracking(trackingMode: 'passive');
 // balanced tracking
-RoamFlutter.startTracking(trackingMode: 'balanced');
+Roam.startTracking(trackingMode: 'balanced');
 // active tracking
-RoamFlutter.startTracking(trackingMode: 'active');
+Roam.startTracking(trackingMode: 'active');
 ```
 
 ### Custom Tracking Modes 
@@ -157,7 +157,7 @@ customize and build your own tracking modes.
 **iOS**
 
 ``` dart
-RoamFlutter.startTracking(trackingMode: "custom",customMethods: <CUSTOM_TRACKING_METHOD>);
+Roam.startTracking(trackingMode: "custom",customMethods: <CUSTOM_TRACKING_METHOD>);
 ```
 
 Example
@@ -173,7 +173,7 @@ Map<String, dynamic> fitnessTracking = {
                           "useVisits": false,
                           "desiredAccuracy": "nearestTenMeters"
                         };
-RoamFlutter.startTracking(trackingMode: "custom",customMethods: fitnessTracking);
+Roam.startTracking(trackingMode: "custom",customMethods: fitnessTracking);
 ```
 
 You may see a delay if the user's device is in low power mode or has
@@ -184,5 +184,5 @@ connectivity issues.
 To stop the tracking use the below method.
 
 ``` dart
-RoamFlutter.stopTracking();
+Roam.stopTracking();
 ```
