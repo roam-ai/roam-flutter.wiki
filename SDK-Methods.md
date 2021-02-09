@@ -14,7 +14,7 @@ the same device or other devices.
 <div class="codeContent panelContent pdl">
 
 ``` dart
-RoamFlutter.toggleListener(locations: true,events: true,callBack: ({user}) {
+Roam.toggleListener(locations: true,events: true,callBack: ({user}) {
                           //Do something with user
                           print(user);
                         });
@@ -31,7 +31,7 @@ You can also get the current status of listeners with the below method.
 <div class="codeContent panelContent pdl">
 
 ``` dart
-RoamFlutter.getListenerStatus(callBack: ({user}) {
+Roam.getListenerStatus(callBack: ({user}) {
                       //Do something with user
                       print(user);
                     });
@@ -52,13 +52,13 @@ subscribe to your own or other user's location updates and events. 
 
 ``` dart
 //subscribe to own location updates
-RoamFlutter.subscribeLocation();
+Roam.subscribeLocation();
 
 //subscribe to other user's location updates
-RoamFlutter.subscribeUserLocation("ROAM-USER-ID");
+Roam.subscribeUserLocation("ROAM-USER-ID");
 
 //subscribe to trip status
-RoamFlutter.subscribeTripStatus("ROAM-TRIP-ID");
+Roam.subscribeTripStatus("ROAM-TRIP-ID");
 ```
 </div>
 
@@ -78,7 +78,7 @@ below.
 <div class="codeContent panelContent pdl">
 
 ``` dart
-RoamFlutter.toggleEvents(location: true,geofence: true,trips: true,movingGeofence: true,callBack: ({user}) {
+Roam.toggleEvents(location: true,geofence: true,trips: true,movingGeofence: true,callBack: ({user}) {
                           //Do something with user
                           print(user);
                         });
@@ -99,7 +99,7 @@ online trip.
 <div class="codeContent panelContent pdl">
 
 ``` dart
-RoamFlutter.createTrip(isOffline: false,callBack: ({trip}) {
+Roam.createTrip(isOffline: false,callBack: ({trip}) {
                           //Do something with trip
                           print(trip);
                         });
@@ -116,7 +116,7 @@ id.
 <div class="codeContent panelContent pdl">
 
 ``` dart
-RoamFlutter.startTrip(tripId: <TRIP-ID>);
+Roam.startTrip(tripId: <TRIP-ID>);
 ```
 
 </div>
@@ -131,7 +131,7 @@ id.
 <div class="codeContent panelContent pdl">
 
 ``` dart
-RoamFlutter.pauseTrip(tripId: <TRIP-ID>);
+Roam.pauseTrip(tripId: <TRIP-ID>);
 ```
 
 </div>
@@ -145,7 +145,7 @@ To resume the trip.
 <div class="codeContent panelContent pdl">
 
 ``` dart
-RoamFlutter.resumeTrip(tripId: <TRIP-ID>);
+Roam.resumeTrip(tripId: <TRIP-ID>);
 ```
 
 </div>
@@ -159,5 +159,5 @@ To end the trip.
 <div class="codeContent panelContent pdl">
 
 ``` dart
-RoamFlutter.endTrip(tripId: <TRIP-ID>);
+Roam.endTrip(tripId: <TRIP-ID>);
 ```
