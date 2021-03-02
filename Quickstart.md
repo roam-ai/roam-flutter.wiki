@@ -12,7 +12,7 @@ Add following lines to your applications pubspec.yml:
 
 ```dart
 dependencies:
-  roam_flutter: ^0.0.2
+  roam_flutter: ^0.0.5
 ```
 Install the plugin using the following command:
 ```dart
