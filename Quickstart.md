@@ -3,8 +3,7 @@ location tracker for your Flutter app. We provide powerful and
 customizable tracking modes and features that can be used to collect
 your users location updates.
 
-Here’s a link to our example app :
-[https://github.com/geosparks/roam-flutter/tree/master/example](https://github.com/geosparks/roam-flutter/tree/master/example)
+Here’s a link to our example app : [Example Application](https://github.com/roam-ai/roam-flutter/tree/master/example)
 
 **Install the plugin**
 ======================
