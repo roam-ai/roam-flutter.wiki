@@ -37,6 +37,21 @@ and turn on background fetch, location updates, remote-notifications.
 Then, go to Build Settings in the project targets and change 'Always
 Embed Swift Standard Libraries' to 'Yes'.
 
+**Android**
+
+Add below lines in your `AndroidManifest.xml` file.
+
+``` xml
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+```
+
 **Initialize SDK** 
 ==================
 
@@ -178,6 +193,24 @@ Roam.startTracking(trackingMode: "custom",customMethods: fitnessTracking);
 
 You may see a delay if the user's device is in low power mode or has
 connectivity issues.
+
+**Android**
+
+In Android, you can set custom tracking to two different tracking options. Once with fixed distance interval and another with time based interval.
+
+``` dart
+Map<String, dynamic> fitnessTracking = {
+                          "distanceInterval": 10
+                        };
+Roam.startTracking(trackingMode: "custom",customMethods: fitnessTracking);
+```
+
+``` dart
+Map<String, dynamic> fitnessTracking = {
+                          "timeInterval": 10
+                        };
+Roam.startTracking(trackingMode: "custom",customMethods: fitnessTracking);
+```
 
 ### Stop Tracking 
 
