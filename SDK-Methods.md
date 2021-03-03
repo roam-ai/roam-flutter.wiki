@@ -161,3 +161,13 @@ To end the trip.
 ``` dart
 Roam.endTrip(tripId: <TRIP-ID>);
 ```
+
+To get the trip summary.
+
+<div class="code panel pdl" style="border-width: 1px;">
+
+<div class="codeContent panelContent pdl">
+
+``` dart
+Roam.getTripSummary(tripId: <TRIP-ID>);
+```
